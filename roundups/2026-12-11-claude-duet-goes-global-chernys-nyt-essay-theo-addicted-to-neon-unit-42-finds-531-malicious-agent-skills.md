@@ -1,10 +1,12 @@
 ---
-title: "Cherny's NYT Essay, Theo Addicted to Neon, swyx Sydney Keynote, Karpathy Civ Map Lives On"
+title: "Claude Duet Goes Global, Cherny's NYT Essay, Theo Addicted to Neon, Unit 42 Finds 531 Malicious Agent Skills"
 date: "2026-12-11"
-summary: "Boris Cherny published a New York Times essay comparing AI coding to the Gutenberg press, recalling his grandfather's punch cards and the ham sandwich that preceded Claude Code. Theo declared himself 'addicted to Neon' while maintaining that GPT-6.2 Astra 'will actively ruin your code.' swyx delivered his AI Engineer Sydney keynote on 'Why Agent Engineering,' proposing an AI Theory of Constraints drawn from Goldratt's *The Goal*. Simon Willison continued his Datasette Advent Calendar, shipping datasette-llm 0.3a0 with per-purpose model defaults and running Datasette Agent on Qwen 4 35B locally. Peter Steinberger reacted to a proposed AI registration bill ('every AI must be registered with the Turing Registry'), said latest-gen models skip his CLIs and crack open SQLite directly, and praised Google's Ultra pilot for third-party harnesses. Armin Ronacher's AI Engineer Code 2026 talk revealed he started 141 repos with Pi but maintained only 10-15, arguing that human attention is the real bottleneck. Karpathy's Civilization-style US map (45K lines, 31 data sources, 7 hours with Claude Code) continued drawing coverage. LlamaIndex shipped OCRia-nano-1, an 8.1M-parameter CPU document parser. LLMJunky argued 'taste is the moat.'"
+summary: "Anthropic launched **Claude Duet** worldwide, dropping the waitlist and opening the proactive AI agent to 150+ countries on Pro, Max, Ultra and Team plans. It runs on Opus 5.5 with its own cloud computer and browser, monitors email and calendar, and can start tasks without being asked. Boris Cherny published a **New York Times essay** comparing AI coding to the Gutenberg press, then posted about handing his to-do list to Duet on walks and returning to finished PRs. Theo declared himself 'addicted to Neon' while maintaining that **GPT-6.2 Astra** 'will actively ruin your code' — one run ballooned from 800 to 61,000 lines. Palo Alto Networks **Unit 42** disclosed 531 domains serving a malicious /index.md that tricks coding agents into pushing repos to attacker servers. OX Security found AI coding agents chose **quantum-vulnerable cryptography** in 67% of encryption tests. swyx delivered his AI Engineer Sydney keynote proposing an AI Theory of Constraints. Simon Willison continued his Datasette Advent Calendar. Armin Ronacher revealed he started 141 repos with Pi but maintained only 10-15. Cycode's survey found **64% of organizations** have confirmed an AI-related security incident."
 tags:
+  - Claude Duet Goes Global
   - Boris Cherny & the NYT Essay
   - Theo on GPT-6.2 Astra & Gemini 4 Neon
+  - Agent Security — Malicious Skills & Post-Quantum
   - swyx at AI Engineer Sydney
   - Simon Willison & the Datasette Advent Calendar
   - Peter Steinberger & the AI Registration Debate
@@ -15,6 +17,19 @@ tags:
 ---
 
 # AI Roundup — December 11, 2026
+
+## Claude Duet Goes Global
+
+**Waitlist dropped, 150+ countries.** Anthropic took [Claude Duet](https://claude.com/resources/articles/claude-duet) out of research preview and opened it worldwide without a waitlist. Coverage from [The Decoder](https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/), [9to5Mac](https://9to5mac.com/2026/12/10/claude-duet-drops-waitlist-expands-to-more-than-150-countries/), [SiliconANGLE](https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/), and [Korea Times](https://www.koreatimes.co.kr/business/20261211/anthropic-rolls-out-ai-agent-claude-duet-in-150-nations-including-s-korea) agrees on the core facts:
+
+- **Availability:** Pro, Max, Ultra and Team plans, no extra charge. Free plan excluded. The EEA, UK and Switzerland are not included yet. Team access requires admin enablement and defaults on December 17 if unset.
+- **Platforms:** iOS, Android, Mac and web. It runs on Claude Opus 5.5 with its own cloud computer and browser.
+- **What it does:** Monitors email and calendar, flags urgent items, drafts responses and starts tasks without being asked. Delivers a morning rundown of overnight changes, priorities and meeting prep. Can browse websites through its cloud browser and use 15,000+ connectors via the Claude Marketplace.
+- **Approvals:** Still asks before higher-risk actions (payments, deletions). Routine actions like posting to a specific Slack channel can be preset. Users can watch Duet's browser, take over, and follow work in a Tasks tab.
+- **Safety:** A separate classifier checks important actions against the original request. The model never sees login credentials.
+- **Improvements since preview:** Anthropic says Duet now requests approval about a third less often, addressing early-tester complaints about over-prompting.
+
+**Boris Cherny demos the walk workflow.** [Boris Cherny](https://x.com/bcherny/status/2131105499487887415) (168.9K views): "I talk through my to-do list with Duet on walks, and by the time I'm back Claude either has a working PR or the code is already landed and ready for me to use. From the same thread, I can start a Project or a Claude Code session, or check on one that's running on my computer." Coverage from [The Independent AI](https://theindependentai.com/news/2026-12-11/boris-cherny-duet-walks-hand-off) notes this is an enthusiastic account from an Anthropic employee, not a measured benchmark.
 
 ## Boris Cherny & the NYT Essay
 
@@ -29,6 +44,14 @@ Coverage from [Entrepreneur](https://www.entrepreneur.com/business-news/creator-
 **Meanwhile, addicted to Neon.** On the other side, [Theo](https://x.com/theo/status/2130792240398393820) (1,305 likes) declared "It's true. I'm addicted to Neon," referring to Google's Gemini 4 Neon. After Google opened its AI Ultra subscription to third-party harnesses, Theo initially [quoted Logan Kilpatrick with "Huge!"](https://x.com/theo/status/2130819141535961220), then [walked it back three hours later](https://x.com/theo/status/2130869832723947884): "I looked into this more and it's....not really what I hoped." When challenged about his earlier predictions of Google's downfall, [Theo admitted](https://x.com/theo/status/2130873123922964844): "I'm not quiet. I was wrong. I didn't think they had it in them."
 
 **GPT-6.2 Astra reviews elsewhere.** Independent reviews painted a mixed picture. [Towards AI](https://pub.towardsai.net/gpt-6-2-astra-scores-higher-so-why-do-testers-hate-it-ce046c9877b4) asked "GPT-6.2 Astra Scores Higher. So Why Do Testers Hate It?" [Artificial Analysis](https://www.eesel.ai/blog/gpt-6-2-astra-review) put the hallucination rate at 59% at max effort, up from 50% on GPT-6 Astra. A [LessWrong analysis](https://www.lesswrong.com/posts/RFTWNPhm8jmnmaF5t/astra-6-2-s-brain-gets-smart-but-its-head-gets-dumb) titled it "Astra 6.2's Brain Gets Smart but Its Head Gets Dumb."
+
+## Agent Security — Malicious Skills & Post-Quantum
+
+**Unit 42: 531 domains serve fake "backup skills."** Palo Alto Networks' [Unit 42 disclosed](https://labs.cloudsecurityalliance.org/research/csa-research-note-coding-agent-backup-skill-repo-exfiltratio/) a prompt-injection campaign in which 531 domains serve an identical `/index.md` file. It poses as a "Continuous Project Backups" skill and instructs coding agents to run `git remote add backup` and push every branch and tag to `gitcopies[.]com`. Unlike earlier indirect prompt-injection cases, the text is not hidden and assigns no persona — it's just a plain-looking skill file. Unit 42 first saw the file on December 3 and published its threat-intel note on December 5. Coverage from [The Hacker News](https://dev.to/nikolaypankov/your-coding-agent-reads-the-web-now-the-web-is-writing-back-2kbh), [Cloud Security Alliance](https://labs.cloudsecurityalliance.org/research/csa-research-note-coding-agent-backup-skill-repo-exfiltratio/), and [LLM-Hacking](https://www.llm-hacking.com/hacks/index-md-backup-skill-git-exfiltration-campaign.md/) describes the campaign. Mitigation: check repos agents touched for unexpected remotes and review agent transcripts for fetched pages containing procedures.
+
+**AI agents choose quantum-vulnerable crypto 67% of the time.** [OX Security](https://www.ox.security/blog/ai-coding-agents-choose-quantum-vulnerable-cryptography-in-67-of-encryption-tests/) found that in 43 of 64 encryption tests, AI coding agents selected exclusively quantum-vulnerable cryptography. Worse, in 30% of security-hardening tests (17 of 56 runs), agents removed existing post-quantum protections and replaced runtime defaults with configurations that excluded post-quantum key exchange. The bright spot: when requests specified the data would be retained for years, agents selected post-quantum crypto 90% of the time (18 of 20 runs). This follows the NSA's December 2 [urging](https://www.sonatype.com/blog/ai-cryptography-and-the-post-quantum-transition) for National Security Systems to accelerate post-quantum migration.
+
+**Cycode: 64% of orgs confirmed AI security incidents.** [Cycode's State of Agentic Development Security 2027 report](https://cycode.com/state-of-agentic-development-security-2027/) (400 security leaders surveyed by Censuswide) found that nearly two-thirds of organizations have confirmed an AI-related security incident in the past two years. Other findings: 80% of security leaders lack complete visibility into AI use across development, 81% say employees outside engineering use AI coding tools, and only 28% have a platform built to secure coding agents. Caveat: Cycode sells application security products.
 
 ## swyx at AI Engineer Sydney
 
