@@ -94,7 +94,7 @@ More:
 More:
 
 - **Local models don't save money.** They're great for privacy and fun, [Theo says](https://x.com/theo/status/2139153995155575254), but a $200 plan gets more work done than a very expensive Mac.
-- **Free tokens in River Pilot.** River AI's [new app](https://river.ai/pilot) for running teams of agents now includes [free use](https://x.com/river_ai_inc/status/2139145826601697314) of Astra, Claude and Gemini.
+- **Free tokens in River Pilot.** River AI's [new app](https://river.ai/pilot) for running teams of agents now includes [free use](https://x.com/river_ai_inc/status/2139145826601697314) of Astra, Claude and Gemini. Check the terms first: its free Kimi and DeepSeek offer only applies while you share your model traces.
 - **Is Neon still worse?** [NerfCheck](https://www.nerfcheck.com) shows complaints at about three times the normal level ([HN](https://news.ycombinator.com/item?id=51155017)). It counts what people report and doesn't test the model, so treat it as a mood.
 - **Travis CI closes on June 30** ([HN](https://news.ycombinator.com/item?id=51150413), 396 points). If an old project still uses it, moving the setup is a good job for an agent.
 
